@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+
+watchexec --restart "npm run tsc && node --experimental-strip-types './src/main.ts'"

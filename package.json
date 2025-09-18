@@ -1,0 +1,30 @@
+{
+  "author": "Ryan Wild",
+  "dependencies": {
+    "@graphql-yoga/plugin-disable-introspection": "^2.16.2",
+    "drizzle-orm": "^0.44.5",
+    "graphql": "^16.11.0",
+    "graphql-yoga": "^5.15.1",
+    "pg": "^8.16.3"
+  },
+  "description": "",
+  "devDependencies": {
+    "@types/node": "^24.0.14",
+    "@types/pg": "^8.15.5",
+    "drizzle-kit": "^0.31.4",
+    "typescript": "^5.8.3"
+  },
+  "license": "MIT",
+  "main": "index.js",
+  "name": "kaybee",
+  "overrides": {
+    "esbuild": "^0.25.9",
+    "esm-loader": "tsx@^4.20.4"
+  },
+  "scripts": {
+    "test": "echo \"Warning: no test specified\" && exit 0",
+    "tsc": "tsc --noEmit true --allowImportingTsExtensions true --rewriteRelativeImportExtensions false"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  postgresdb:
+    image: postgres
+    restart: unless-stopped
+    env_file: ./.env
+    environment:
+      - POSTGRES_USER=$DB_USER
+      - POSTGRES_PASSWORD=$DB_ROOT_PASSWORD
+      - POSTGRES_DB=$DB_DATABASE
+    ports:
+      - "127.0.0.1:$DB_PORT:$DB_PORT"
+    volumes:
+      - db:/var/lib/postgres
+  app:
+    depends_on:
+      - postgresdb
+    build:
+      target: $NODE_ENV
+      context: .
+      dockerfile: "Dockerfile"
+    restart: unless-stopped
+    env_file: ./.env
+    ports:
+      - "127.0.0.1:$APP_PORT:$APP_PORT"
+    environment:
+      - APP_HOST=0.0.0.0 # Ensure the app listens on all interfaces inside the container
+    stdin_open: true
+    tty: true
+    volumes:
+    - ./:/workspace
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:$APP_PORT/health", "||", "exit", "1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  db:
