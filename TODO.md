@@ -6,3 +6,4 @@
 - [ ] Add auth server
 - [x] Add database migrations
 - [x] Fix drizzle migrations env (do not laod env from file)
+- [ ] Add CSRF check CORS config, make a list possible security headers

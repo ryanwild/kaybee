@@ -7,7 +7,7 @@ export type SystemInfo = {
 }
 
 const systemInfo = async (): Promise<SystemInfo> => {
-  const uptimeInSeconds = APP_DEBUG ? Math.floor(process.uptime()) : null
+  const uptimeInSeconds = APP_DEBUG ? Math.floor(process.uptime()) : 0
   return {
     uptimeInSeconds,
     ready: await databaseAvailable(),
