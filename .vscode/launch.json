@@ -1,0 +1,31 @@
+{
+  "configurations": [
+    {
+      "address": "127.0.0.1",
+      "localRoot": "${workspaceFolder}/backend",
+      "name": "Attach to Backend",
+      "port": 9229,
+      "remoteRoot": "/workspace",
+      "request": "attach",
+      "skipFiles": [
+        "<node_internals>/**",
+        "${workspaceFolder}**/*/node_modules/**"
+      ],
+      "trace": true,
+      "type": "node"
+    },
+    {
+      "address": "127.0.0.1",
+      "localRoot": "${workspaceFolder}/auth",
+      "name": "Attach to Auth",
+      "port": 9339,
+      "remoteRoot": "/workspace",
+      "request": "attach",
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "trace": true,
+      "type": "node"
+    }
+  ]
+}

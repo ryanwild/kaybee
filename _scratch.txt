@@ -1,0 +1,75 @@
+
+basePath: '/',
+path: '/*',
+method: 'ALL',
+handler: [AsyncFunction: logger2]
+
+basePath: '/password',
+path: '/password/*',
+method: 'ALL',
+handler: [AsyncFunction (anonymous)]
+
+basePath: '/password',
+path: '/password/authorize',
+method: 'GET',
+handler: [AsyncFunction (anonymous)]
+
+basePath: '/password',
+path: '/password/authorize',
+method: 'POST',
+handler: [AsyncFunction (anonymous)]
+
+basePath: '/password',
+path: '/password/register',
+method: 'GET',
+handler: [AsyncFunction (anonymous)]
+
+basePath: '/password',
+path: '/password/register',
+method: 'POST',
+handler: [AsyncFunction (anonymous)]
+
+basePath: '/password',
+path: '/password/change',
+method: 'GET',
+handler: [AsyncFunction (anonymous)]
+
+basePath: '/password',
+path: '/password/change',
+method: 'POST',
+handler: [AsyncFunction (anonymous)]
+
+basePath: '/',
+path: '/.well-known/jwks.json',
+method: 'GET',
+handler: [AsyncFunction: cors2]
+
+basePath: '/',
+path: '/.well-known/jwks.json',
+method: 'GET',
+handler: [AsyncFunction (anonymous)]
+
+basePath: '/',
+path: '/.well-known/oauth-authorization-server',
+method: 'GET',
+handler: [AsyncFunction: cors2]
+
+basePath: '/',
+path: '/.well-known/oauth-authorization-server',
+method: 'GET',
+handler: [AsyncFunction (anonymous)]
+
+basePath: '/',
+path: '/token',
+method: 'POST',
+handler: [AsyncFunction: cors2]
+
+basePath: '/',
+path: '/token',
+method: 'POST',
+handler: [AsyncFunction (anonymous)]
+
+basePath: '/',
+path: '/authorize',
+method: 'GET',
+handler: [AsyncFunction (anonymous)]

@@ -1,0 +1,50 @@
+{
+        debug
+}
+
+kaybee.local {
+
+        tls internal
+
+        handle_path / {
+                respond "Hello World" 200
+        }
+
+        handle_path /health {
+                respond "Ok" 200
+        }
+
+        handle_path /graphql* {
+                rewrite * /graphql
+                reverse_proxy http://backend:{$BACKEND_PORT}
+        }
+
+        handle_path /auth/* {
+                reverse_proxy http://auth:{$AUTH_PORT} {
+                      header_up x-forwarded-host auth
+                      header_up x-forwarded-proto https
+                      header_up x-forwarded-port 443
+                  }
+        }
+
+        handle_path /token {
+                reverse_proxy http://auth:{$AUTH_PORT}
+        }
+
+        handle_path /authorize {
+                reverse_proxy http://auth:{$AUTH_PORT}
+        }
+
+        handle_path /.well-known/jwks.json {
+                reverse_proxy http://auth:{$AUTH_PORT}
+        }
+
+        handle_path /.well-known/oauth-authorization-server {
+                reverse_proxy http://auth:{$AUTH_PORT}
+        }
+
+        # Handle paths not found
+        handle {
+                respond "Not Found" 404
+        }
+}

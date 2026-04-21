@@ -1,41 +1,127 @@
-version: "3.8"
-
 services:
   postgresdb:
     image: postgres
-    restart: unless-stopped
-    env_file: ./.env
-    environment:
-      - POSTGRES_USER=$DB_USER
-      - POSTGRES_PASSWORD=$DB_ROOT_PASSWORD
-      - POSTGRES_DB=$DB_DATABASE
+    restart: no
+    env_file: .env
     ports:
       - "127.0.0.1:$DB_PORT:$DB_PORT"
     volumes:
       - db:/var/lib/postgres
-  app:
+
+  backend:
+    image: kaybee-backend:$BACKEND_VERSION
     depends_on:
       - postgresdb
     build:
-      target: $NODE_ENV
+      target: development
       context: .
-      dockerfile: "Dockerfile"
-    restart: unless-stopped
-    env_file: ./.env
+      dockerfile: ./backend/Dockerfile
+    restart: no
+    env_file: .env
     ports:
-      - "127.0.0.1:$APP_PORT:$APP_PORT"
+      - "127.0.0.1:$BACKEND_PORT:$BACKEND_PORT"
+      - "127.0.0.1:9229:9229" # Debugging port
     environment:
-      - APP_HOST=0.0.0.0 # Ensure the app listens on all interfaces inside the container
+      - BACKEND_HOST=0.0.0.0 # Ensure the app listens on public interface inside the container
     stdin_open: true
     tty: true
-    volumes:
-    - ./:/workspace
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./backend
+          target: /workspace
+          initial_sync: true
+          ignore:
+            - node_modules/
+        - action: sync+restart
+          path: ./shared
+          target: /shared
+          initial_sync: true
+          ignore:
+            - node_modules/
+        - action: rebuild
+          path: ./backend/package.json
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:$APP_PORT/health", "||", "exit", "1"]
+      test:
+        [
+          "CMD",
+          "wget",
+          "-qO-",
+          "http://localhost:$BACKEND_PORT/health",
+          "||",
+          "exit",
+          "1",
+        ]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 5s
 
+  auth:
+    image: kaybee-auth:$AUTH_VERSION
+    depends_on:
+      - postgresdb
+    build:
+      target: development
+      context: .
+      dockerfile: ./auth/Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:$AUTH_PORT:$AUTH_PORT"
+      - "127.0.0.1:9339:9339" # Debugging port
+    environment:
+      - AUTH_HOST=0.0.0.0 # Ensure the app listens on public interface inside the container
+    stdin_open: true
+    tty: true
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./auth
+          target: /workspace
+          initial_sync: true
+          ignore:
+            - node_modules/
+        - action: sync+restart
+          path: ./shared
+          target: /shared
+          initial_sync: true
+          ignore:
+            - node_modules/
+        - action: rebuild
+          path: ./auth/package.json
+    # healthcheck:
+    #   test: ["CMD", "wget", "-qO-", "http://localhost:$AUTH_PORT/health", "||", "exit", "1"]
+    #   interval: 30s
+    #   timeout: 5s
+    #   retries: 3
+    #   start_period: 5s
+
+  caddy:
+    image: caddy:latest
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:443:443"
+      - "127.0.0.1:443:443/udp"
+    volumes:
+      - ./caddy/config/:/etc/caddy
+      - ./caddy/static:/srv
+      - caddy_data:/data
+      - caddy_config:/config
+    healthcheck:
+      test:
+        ["CMD", "curl", "-f", "https://kaybee.local/health", "||", "exit", "1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    depends_on:
+      - backend
+      - auth
+
 volumes:
   db:
+  caddy_data:
+  caddy_config:

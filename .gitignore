@@ -1,24 +1,22 @@
 # Node.js dependencies
-node_modules/
-npm-debug.log*
+**/*/node_modules/
+**/*/npm-debug.log*
 
 # Build output
-dist/**/*
-tmp/
-temp/
+**/*/dist/**/*
+**/*/tmp/
+**/*/temp/
 
 # Environment files
-.env
-.env.local
-.env.*.local
+**/*.env
 
 # OS files
-.DS_Store
-Thumbs.db
+**/*.DS_Store
+**/*Thumbs.db
 
 # Optional: logs
-logs/
-*.log
+**/*/logs/
+**/*.log
 
 # Optional: TypeScript
-*.tsbuildinfo
+**/*.tsbuildinfo
