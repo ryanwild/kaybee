@@ -19,6 +19,7 @@
   "workspaces": [
     "auth",
     "backend",
-    "lib"
+    "shared",
+    "user"
   ]
 }

@@ -16,15 +16,15 @@
   },
   "license": "MIT",
   "main": "dist/src/main.js",
-  "name": "kaybee-backend",
+  "name": "backend",
   "overrides": {
     "esbuild": "^0.25.9",
     "esm-loader": "tsx@^4.20.4"
   },
   "scripts": {
     "test": "echo \"Warning: no test specified\" && exit 0",
-    "tsc-dev": "tsc --noEmit true --allowImportingTsExtensions true --rewriteRelativeImportExtensions false"
+    "tsc-check": "tsc --noEmit true --allowImportingTsExtensions true --rewriteRelativeImportExtensions false"
   },
   "type": "module",
-  "version": "1.0.0"
+  "version": "0.0.1"
 }

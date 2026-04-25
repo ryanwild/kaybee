@@ -1,4 +1,5 @@
 # Node.js dependencies
+/node_modules
 **/*/node_modules/
 **/*/npm-debug.log*
 
@@ -8,7 +9,7 @@
 **/*/temp/
 
 # Environment files
-**/*.env
+.env
 
 # OS files
 **/*.DS_Store

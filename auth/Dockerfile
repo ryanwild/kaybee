@@ -1,67 +1,43 @@
-# ---- Base Node ----
-FROM node:lts-alpine AS base
-
+FROM node:24.15.0-alpine AS base
 WORKDIR /workspace
-
+ENV APP_NAME=auth
 ENV USER=app
 ENV GROUPNAME=$USER
 ENV UID=1001
 ENV GID=2002
-
-RUN addgroup \
-  --system \
-  --gid "$GID" \
-  "$GROUPNAME" \
-  &&  adduser \
-  --system \
-  --disabled-password \
-  --gecos "" \
-  --home "$(pwd)" \
-  --ingroup "$GROUPNAME" \
-  --no-create-home \
-  --uid "$UID" \
-  $USER
-
-RUN npm install -g npm@11.6.1
-
-##### Build
-FROM base AS build
-
-# copy app sources
-COPY ./auth .
-
-# install production node modules
-RUN npm install --omit=dev && \
-  mv node_modules /prod_node_modules
-
-# install ALL node modules, including 'devDependencies'
-RUN npm install
-
-##### Development
-FROM build AS development
-
-RUN echo "[]" > dev-storage.json && chown "$USER:$GROUPNAME" dev-storage.json
-
-USER $USER:$GROUPNAME
-
-COPY --chown=${USER}:${GROUPNAME} ./auth /workspace/
-COPY --chown=${USER}:${GROUPNAME} ./shared /shared/
-
-CMD npm run tsc-dev && node --experimental-strip-types --inspect=0.0.0.0:9339 './src/main.ts'
+RUN addgroup --system --gid "$GID" "$GROUPNAME" && \
+  adduser --system --disabled-password --gecos "" --home "$(pwd)" --ingroup "$GROUPNAME" --no-create-home --uid "$UID" "$USER"
+RUN npm install -g npm@11.13.0
 
 ##### CI
-FROM build AS ci
-COPY ./auth .
-RUN npm run test && ./bin/build
+FROM base AS ci
+RUN mkdir -p /prod_node_modules && mkdir -p /workspace/node_modules &&\
+  chown -R "${USER}:${GROUPNAME}" /workspace &&\
+  chown -R "${USER}:${GROUPNAME}" /workspace/node_modules &&\
+  chown -R "${USER}:${GROUPNAME}" /prod_node_modules
+USER "$USER:$GROUPNAME"
+COPY --chown=${USER}:${GROUPNAME} "./$APP_NAME/package.json" "./$APP_NAME/package-lock.json" ./
+
+RUN ls -la /workspace/
+
+# install production node modules
+RUN NODE_ENV=production npm install --omit=dev &&\
+  cp -r node_modules/ /prod_node_modules/
+# install ALL node modules, including 'devDependencies'
+RUN npm cache clean --force && npm ci
+COPY --chown=${USER}:${GROUPNAME} "./$APP_NAME" .
+COPY --chown=${USER}:${GROUPNAME} ./shared /shared/
+
+RUN ls -l /workspace/node_modules/
+RUN npm run test
+RUN npm run tsc-prod
+
+##### Development
+FROM ci AS development
+CMD ["bin/dev"]
 
 ##### Production
 FROM base AS production
-
-COPY --chown=${USER}:${GROUPNAME} --from=build /prod_node_modules /workspace/node_modules
-COPY --chown=${USER}:${GROUPNAME} --from=build /workspace/dist ./dist
-COPY --chown=${USER}:${GROUPNAME} ./auth/package*.json .
-COPY --chown=${USER}:${GROUPNAME} ./shared /shared/
-
-USER $USER:$GROUPNAME
-
-CMD node ./dist/src/main.js
+COPY --chown=${USER}:${GROUPNAME} --from=ci /prod_node_modules /workspace/node_modules
+COPY --chown=${USER}:${GROUPNAME} --from=ci /workspace/dist ./dist
+CMD ["node", "./dist/src/main.js"]

@@ -9,18 +9,18 @@ ENV UID=1001
 ENV GID=2002
 
 RUN addgroup \
-    --system \
-    --gid "$GID" \
-    "$GROUPNAME" \
-&&  adduser \
-    --system \
-    --disabled-password \
-    --gecos "" \
-    --home "$(pwd)" \
-    --ingroup "$GROUPNAME" \
-    --no-create-home \
-    --uid "$UID" \
-    $USER
+  --system \
+  --gid "$GID" \
+  "$GROUPNAME" \
+  &&  adduser \
+  --system \
+  --disabled-password \
+  --gecos "" \
+  --home "$(pwd)" \
+  --ingroup "$GROUPNAME" \
+  --no-create-home \
+  --uid "$UID" \
+  $USER
 
 RUN npm install -g npm@11.6.1
 
@@ -32,7 +32,7 @@ COPY ./backend .
 
 # install production node modules
 RUN npm install --omit=dev && \
-mv node_modules /prod_node_modules
+  mv node_modules /prod_node_modules
 
 # install ALL node modules, including 'devDependencies'
 RUN npm install
@@ -44,7 +44,7 @@ USER $USER:$GROUPNAME
 COPY --chown=${USER}:${GROUPNAME} ./backend /workspace/
 COPY --chown=${USER}:${GROUPNAME} ./shared /shared/
 
-CMD npm run tsc-dev && node --experimental-strip-types --inspect=0.0.0.0:9229 './src/main.ts'
+CMD npm run tsc-check && node --experimental-strip-types --inspect=0.0.0.0:9229 './src/main.ts'
 
 ##### CI
 FROM build AS ci

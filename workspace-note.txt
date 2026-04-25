@@ -1,0 +1,37 @@
+# Stage 1: Builder
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+# 1. Copy root config to resolve workspace structure
+COPY package.json package-lock.json ./
+
+# 2. Copy specific workspace package.json files (e.g., 'api')
+COPY services/api/package.json ./services/api/
+COPY packages/shared/package.json ./packages/shared/
+
+# 3. Install dependencies for the specific workspace
+# This installs shared deps and workspace-local deps into root node_modules
+RUN npm ci --workspace=@monorepo/api
+
+# 4. Copy source code and build
+COPY services/api/src ./services/api/src
+COPY packages/shared/src ./packages/shared/src
+
+RUN npm run build --workspace=@monorepo/api
+
+# Stage 2: Runtime
+FROM node:20-alpine AS runtime
+
+WORKDIR /app
+
+# Copy only the built artifacts and root node_modules
+# Note: npm workspaces hoist deps to root node_modules
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/services/api/dist ./services/api/dist
+COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
+COPY --from=builder /app/services/api/package.json ./services/api/
+
+WORKDIR /app/services/api
+
+CMD ["npm", "start"]   

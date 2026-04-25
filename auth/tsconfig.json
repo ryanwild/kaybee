@@ -2,21 +2,15 @@
   "compilerOptions": {
     "allowImportingTsExtensions": true,
     "esModuleInterop": true,
-    "lib": [
-      "es2023"
-    ],
+    "lib": ["es2023"],
     "module": "nodenext",
     "moduleDetection": "force",
     "moduleResolution": "nodenext",
     "noEmit": true,
-    "rootDirs": [
-      "src"
-    ],
+    "rootDirs": ["src"],
     "skipLibCheck": true,
     "strict": true,
     "target": "es2023",
-    "types": [
-      "node"
-    ]
+    "types": ["node"]
   }
 }

@@ -1,5 +1,5 @@
 services:
-  postgresdb:
+  db:
     image: postgres
     restart: no
     env_file: .env
@@ -9,9 +9,9 @@ services:
       - db:/var/lib/postgres
 
   backend:
-    image: kaybee-backend:$BACKEND_VERSION
+    image: backend
     depends_on:
-      - postgresdb
+      - db
     build:
       target: development
       context: .
@@ -19,10 +19,8 @@ services:
     restart: no
     env_file: .env
     ports:
-      - "127.0.0.1:$BACKEND_PORT:$BACKEND_PORT"
+      - "127.0.0.1:3000:80"
       - "127.0.0.1:9229:9229" # Debugging port
-    environment:
-      - BACKEND_HOST=0.0.0.0 # Ensure the app listens on public interface inside the container
     stdin_open: true
     tty: true
     develop:
@@ -47,7 +45,7 @@ services:
           "CMD",
           "wget",
           "-qO-",
-          "http://localhost:$BACKEND_PORT/health",
+          "http://localhost:3000/health",
           "||",
           "exit",
           "1",
@@ -58,9 +56,7 @@ services:
       start_period: 5s
 
   auth:
-    image: kaybee-auth:$AUTH_VERSION
-    depends_on:
-      - postgresdb
+    image: auth
     build:
       target: development
       context: .
@@ -68,23 +64,19 @@ services:
     restart: unless-stopped
     env_file: .env
     ports:
-      - "127.0.0.1:$AUTH_PORT:$AUTH_PORT"
-      - "127.0.0.1:9339:9339" # Debugging port
-    environment:
-      - AUTH_HOST=0.0.0.0 # Ensure the app listens on public interface inside the container
+      - "127.0.0.1:3001:80"
+      - "127.0.0.1:9339:9229" # Debugging port
     stdin_open: true
     tty: true
     develop:
       watch:
         - action: sync+restart
-          path: ./auth
-          target: /workspace
+          path: ./auth/src
+          target: /workspace/src
           initial_sync: true
-          ignore:
-            - node_modules/
         - action: sync+restart
-          path: ./shared
-          target: /shared
+          path: ./shared/src
+          target: /shared/src
           initial_sync: true
           ignore:
             - node_modules/
