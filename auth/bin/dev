@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
 
 NODE_ENV=development \
-  npm run "tsc-check" &&
-  node --experimental-strip-types --inspect=0.0.0.0:9229 './src/main.ts'
+  npm run --workspace=auth "tsc-check" &&
+  node --experimental-strip-types --inspect=0.0.0.0:9229 './auth/src/main.ts'
