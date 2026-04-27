@@ -13,7 +13,7 @@ services:
     depends_on:
       - db
     build:
-      target: development
+      target: $COMPOSE_TARGET
       context: .
       dockerfile: ./backend/Dockerfile
     restart: no
@@ -58,7 +58,7 @@ services:
   auth:
     image: auth
     build:
-      target: development
+      target: $COMPOSE_TARGET
       context: .
       dockerfile: ./auth/Dockerfile
     restart: unless-stopped
