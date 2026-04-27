@@ -1,24 +1,19 @@
-import { defineConfig } from 'drizzle-kit';
+import { defineConfig } from "drizzle-kit";
+import environment from "../shared/src/environment.ts";
 
-import {
-  BACKEND_DEBUG,
-  POSTGRES_DB,
-  DB_HOST,
-  DB_PORT,
-  POSTGRES_PASSWORD,
-  POSTGRES_USER,
-} from '../shared/src/environment.ts'
+const { DB_USE_SSL, DB_NAME, DB_HOST, DB_PORT, DB_PASSWORD, DB_USER } =
+  environment();
 
 export default defineConfig({
-  out: './drizzle',
-  schema: './src/db/schema.ts',
-  dialect: 'postgresql',
+  out: "./drizzle",
+  schema: "./src/db/schema.ts",
+  dialect: "postgresql",
   dbCredentials: {
     host: DB_HOST!,
     port: Number(DB_PORT!),
-    database: POSTGRES_DB!,
-    user: POSTGRES_USER!,
-    password: POSTGRES_PASSWORD!,
-    ssl: !BACKEND_DEBUG,
+    database: DB_NAME!,
+    user: DB_USER!,
+    password: DB_PASSWORD!,
+    ssl: DB_USE_SSL,
   },
-})
+});

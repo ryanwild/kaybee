@@ -1,8 +1,0 @@
-#!/usr/bin/env sh
-
-NODE_ENV=production \
-npx tsc \
---noEmit false \
---allowImportingTsExtensions false \
---rewriteRelativeImportExtensions true \
---outDir ./dist \

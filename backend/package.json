@@ -11,21 +11,17 @@
     "@types/debug": "^4.1.12",
     "@types/node": "^24.0.14",
     "@types/pg": "^8.20.0",
-    "drizzle-kit": "^0.18.1",
+    "drizzle-kit": "^0.31.10",
     "tsx": "^4.21.0",
     "typescript": "^5.8.3"
   },
   "license": "MIT",
   "main": "dist/src/main.js",
   "name": "backend",
-  "overrides": {
-    "esbuild": "^0.25.9",
-    "esm-loader": "tsx@^4.20.4",
-    "@esbuild-kit/esm-loader": "tsx@^4.20.4"
-  },
   "scripts": {
     "test": "echo \"Warning: no test specified\" && exit 0",
-    "tsc-check": "tsc --noEmit true --allowImportingTsExtensions true --rewriteRelativeImportExtensions false"
+    "tsc-check": "tsc --noEmit true",
+    "tsc-prod": "tsc --project tsconfig.prod.json"
   },
   "type": "module",
   "version": "0.0.1"
