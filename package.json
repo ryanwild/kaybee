@@ -20,6 +20,6 @@
     "auth",
     "backend",
     "shared",
-    "user"
+    "userui"
   ]
 }
