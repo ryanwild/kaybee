@@ -3,13 +3,20 @@ services:
     image: postgres
     restart: no
     env_file: .env
+    environment:
+      - POSTGRES_PASSWORD=$DB_PASSWORD
+      - POSTGRES_DB=$DB_NAME
     ports:
       - "127.0.0.1:$DB_PORT:$DB_PORT"
     volumes:
       - db:/var/lib/postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d postgres"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
 
   backend:
-    image: backend
     depends_on:
       - db
     build:
@@ -23,40 +30,26 @@ services:
       - "127.0.0.1:9229:9229" # Debugging port
     stdin_open: true
     tty: true
+    volumes:
+      - ./backend/drizzle/:/workspace/backend/drizzle
     develop:
       watch:
         - action: sync+restart
-          path: ./backend
-          target: /workspace
+          path: ./backend/src
+          target: /workspace/backend/src
           initial_sync: true
           ignore:
             - node_modules/
         - action: sync+restart
           path: ./shared
-          target: /shared
+          target: /workspace/shared
           initial_sync: true
           ignore:
             - node_modules/
         - action: rebuild
           path: ./backend/package.json
-    healthcheck:
-      test:
-        [
-          "CMD",
-          "wget",
-          "-qO-",
-          "http://localhost:3000/health",
-          "||",
-          "exit",
-          "1",
-        ]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 5s
 
   auth:
-    image: auth
     build:
       target: $COMPOSE_TARGET
       context: .

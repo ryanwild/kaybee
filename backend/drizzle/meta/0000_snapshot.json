@@ -1,12 +1,12 @@
 {
-  "id": "cfce1028-2726-4bfe-994c-8bfa916dc21d",
+  "id": "d0adc781-958f-4bdc-ad2e-456024a8a24c",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
-    "public.users": {
+    "kaybee.users": {
       "name": "users",
-      "schema": "",
+      "schema": "kaybee",
       "columns": {
         "id": {
           "name": "id",
@@ -16,7 +16,7 @@
           "identity": {
             "type": "always",
             "name": "users_id_seq",
-            "schema": "public",
+            "schema": "kaybee",
             "increment": "1",
             "startWith": "1",
             "minValue": "1",
@@ -27,12 +27,6 @@
         },
         "name": {
           "name": "name",
-          "type": "varchar(255)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "username": {
-          "name": "username",
           "type": "varchar(255)",
           "primaryKey": false,
           "notNull": true
@@ -54,13 +48,6 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "users_username_unique": {
-          "name": "users_username_unique",
-          "nullsNotDistinct": false,
-          "columns": [
-            "username"
-          ]
-        },
         "users_email_unique": {
           "name": "users_email_unique",
           "nullsNotDistinct": false,
@@ -75,7 +62,9 @@
     }
   },
   "enums": {},
-  "schemas": {},
+  "schemas": {
+    "kaybee": "kaybee"
+  },
   "sequences": {},
   "roles": {},
   "policies": {},

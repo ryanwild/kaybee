@@ -12,7 +12,6 @@ RUN mkdir -p /prod_node_modules && mkdir -p /workspace/node_modules &&\
   chown -R "${USER}:${GROUPNAME}" /workspace &&\
   chown -R "${USER}:${GROUPNAME}" /workspace/node_modules &&\
   chown -R "${USER}:${GROUPNAME}" /prod_node_modules
-USER "$USER:$GROUPNAME"
 
 ##### CI
 FROM base AS ci
@@ -36,5 +35,6 @@ CMD ["./bin/dev"]
 FROM base AS production
 COPY --chown=${USER}:${GROUPNAME} --from=ci /prod_node_modules ./
 COPY --chown=${USER}:${GROUPNAME} --from=ci "/workspace/$APP_NAME/dist/" ./
+USER "$USER:$GROUPNAME"
 WORKDIR "/workspace/$APP_NAME"
 CMD ["node", "src/main.js"]
