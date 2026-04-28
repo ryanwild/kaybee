@@ -12,8 +12,9 @@ RUN mkdir -p /prod_node_modules && mkdir -p /workspace/node_modules &&\
   chown -R "${USER}:${GROUPNAME}" /workspace &&\
   chown -R "${USER}:${GROUPNAME}" /workspace/node_modules &&\
   chown -R "${USER}:${GROUPNAME}" /prod_node_modules
-HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
-  CMD [ "wget","-qO-","http://localhost/health","||","exit","1"]
+USER "$USER:$GROUPNAME"
+HEALTHCHECK --interval=30s --timeout=30s --start-period=90s --retries=3 \
+  CMD wget --no-verbose --tries=1 -qO- http://0.0.0.0/health || exit 1
 
 ##### CI
 FROM base AS ci
@@ -37,6 +38,5 @@ CMD ["./bin/dev"]
 FROM base AS production
 COPY --chown=${USER}:${GROUPNAME} --from=ci /prod_node_modules ./
 COPY --chown=${USER}:${GROUPNAME} --from=ci "/workspace/$APP_NAME/dist/" ./
-USER "$USER:$GROUPNAME"
 WORKDIR "/workspace/$APP_NAME"
 CMD ["node", "src/main.js"]

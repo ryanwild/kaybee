@@ -57,6 +57,12 @@ let server: ReturnType<typeof serve> = undefined as any;
 
 const startServer = async () => {
   const options = { ...app, port: 80, hostname: "0.0.0.0" };
+  options.get("/health", (ctx) => {
+    ctx.status(200);
+    return ctx.json({
+      message: "ok",
+    });
+  });
   server = serve(options);
   console.log(options.routes);
 };
