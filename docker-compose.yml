@@ -30,8 +30,6 @@ services:
     ports:
       - "127.0.0.1:3000:80"
       - "127.0.0.1:9229:9229" # Debugging port
-    stdin_open: true
-    tty: true
     volumes:
       - ./backend/drizzle/:/workspace/backend/drizzle
     develop:
@@ -61,8 +59,6 @@ services:
     ports:
       - "127.0.0.1:3001:80"
       - "127.0.0.1:9339:9229" # Debugging port
-    stdin_open: true
-    tty: true
     develop:
       watch:
         - action: sync+restart
@@ -77,12 +73,16 @@ services:
             - node_modules/
         - action: rebuild
           path: ./auth/package.json
-    # healthcheck:
-    #   test: ["CMD", "wget", "-qO-", "http://localhost:$AUTH_PORT/health", "||", "exit", "1"]
-    #   interval: 30s
-    #   timeout: 5s
-    #   retries: 3
-    #   start_period: 5s
+
+  userui:
+    build:
+      target: $COMPOSE_TARGET
+      context: .
+      dockerfile: ./userui/Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:3002:80"
 
   caddy:
     image: caddy:latest
