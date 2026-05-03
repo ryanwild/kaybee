@@ -2,16 +2,21 @@
 	debug
 }
 
-kaybee.local {
-	tls internal
-
+0.0.0.0:80 {
 	handle_path /health {
 		respond "ok" 200
 	}
+}
+
+kaybee.local {
+	tls internal
 
 	handle_path /graphql* {
 		rewrite * /graphql
-		reverse_proxy http://backend
+		reverse_proxy http://backend {
+      header_up Connection {http.request.header.Connection}
+      header_up Upgrade {http.request.header.Upgrade}
+    }
 	}
 
 	handle_path /auth/* {
@@ -37,6 +42,14 @@ kaybee.local {
 	handle_path /.well-known/oauth-authorization-server {
 		reverse_proxy http://auth
 	}
+
+  handle_path /_next/webpack-hmr {
+    rewrite * /_next/webpack-hmr
+    reverse_proxy http://userui {
+      header_up Connection {http.request.header.Connection}
+      header_up Upgrade {http.request.header.Upgrade}
+    }
+  }
 
 	# Everything else should go to the frontend
 	handle {

@@ -83,27 +83,38 @@ services:
     env_file: .env
     ports:
       - "127.0.0.1:3002:80"
+    develop:
+      watch:
+        - action: sync
+          path: ./userui/app
+          target: /workspace/userui/app
+          initial_sync: true
+        - action: sync+restart
+          path: ./userui/next.config.ts
+          target: /workspace/userui/app/next.config.ts
+          initial_sync: true
 
-  caddy:
-    image: caddy:latest
+  ingress:
+    build:
+      context: .
+      dockerfile: ./ingress/Dockerfile
     restart: unless-stopped
     env_file: .env
     ports:
       - "127.0.0.1:80:80"
       - "127.0.0.1:443:443"
       - "127.0.0.1:443:443/udp"
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./ingress/config/Caddyfile
+          target: /etc/caddy/Caddyfile
+        - action: sync
+          path: ./userui/public/
+          target: /srv/
     volumes:
-      - ./caddy/config/:/etc/caddy
-      - ./caddy/static:/srv
       - caddy_data:/data
       - caddy_config:/config
-    healthcheck:
-      test:
-        ["CMD", "curl", "-f", "https://kaybee.local/health", "||", "exit", "1"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 5s
     depends_on:
       - backend
       - auth

@@ -2,6 +2,7 @@ FROM node:24.15.0-alpine AS base
 WORKDIR /workspace
 ENV PORT=80
 ENV HOST="0.0.0.0"
+ENV NEXT_TELEMETRY_DISABLED=1
 ENV APP_NAME=userui
 ENV USER=app
 ENV GROUPNAME=$USER
@@ -39,6 +40,9 @@ CMD ["npm","run", "start"]
 
 ##### Development
 FROM ci AS development
+ENV NODE_ENV=development
+ENV WATCHPACK_POLLING=true
+ENV CHOKIDAR_USEPOLLING=true
 WORKDIR "/workspace/$APP_NAME"
 CMD ["npm","run", "dev"]
 
