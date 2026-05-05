@@ -19,7 +19,13 @@ kaybee.local {
     }
 	}
 
+  rewrite /password/authorize /auth/password/authorize
+  rewrite /password/register /auth/password/register
+  rewrite /password/change /auth/password/change
+  rewrite /code/authorize /auth/code/authorize
+  rewrite /auth /auth/
 	handle_path /auth/* {
+    rewrite * {path}?{query}
 		reverse_proxy http://auth {
 			header_up x-forwarded-host auth
 			header_up x-forwarded-proto https
@@ -28,10 +34,6 @@ kaybee.local {
 	}
 
 	handle_path /token {
-		reverse_proxy http://auth
-	}
-
-	handle_path /authorize {
 		reverse_proxy http://auth
 	}
 

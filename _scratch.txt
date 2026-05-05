@@ -1,4 +1,13 @@
 
+serui-1  | ⨯ [TypeError: fetch failed] {
+userui-1  |   [cause]: Error: getaddrinfo ENOTFOUND kaybee.local
+userui-1  |       at ignore-listed frames {
+userui-1  |     errno: -3008,
+userui-1  |     code: 'ENOTFOUND',
+userui-1  |     syscall: 'getaddrinfo',
+userui-1  |     hostname: 'kaybee.local'
+userui-1  |   }
+userui-1  | }
 
 
 basePath: '/',

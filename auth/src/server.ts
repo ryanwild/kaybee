@@ -14,6 +14,10 @@ async function getUser(email: string) {
 }
 
 const app = issuer({
+  allow: async (input, req) => {
+    // Allow all clients
+    return true;
+  },
   subjects,
   storage: MemoryStorage(),
   providers: {
