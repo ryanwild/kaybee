@@ -3,8 +3,6 @@
 **/*/.gitignore
 **/*/node_modules
 **/*/dist
-**/*.yaml
-**/*.yml
 **/*.log
 **/*/.DS_Store
 **/*/.vscode

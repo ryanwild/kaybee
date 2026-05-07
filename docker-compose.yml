@@ -49,30 +49,48 @@ services:
         - action: rebuild
           path: ./backend/package.json
 
+  # auth:
+  #   build:
+  #     target: $COMPOSE_TARGET
+  #     context: .
+  #     dockerfile: ./auth/Dockerfile
+  #   restart: unless-stopped
+  #   env_file: .env
+  #   ports:
+  #     - "127.0.0.1:3001:80"
+  #     - "127.0.0.1:9339:9229" # Debugging port
+  #   develop:
+  #     watch:
+  #       - action: sync+restart
+  #         path: ./auth/src
+  #         target: /workspace/src
+  #         initial_sync: true
+  #       - action: sync+restart
+  #         path: ./shared/src
+  #         target: /shared/src
+  #         initial_sync: true
+  #         ignore:
+  #           - node_modules/
+  #       - action: rebuild
+  #         path: ./auth/package.json
+
   auth:
     build:
-      target: $COMPOSE_TARGET
       context: .
       dockerfile: ./auth/Dockerfile
+    command: go run main.go
     restart: unless-stopped
     env_file: .env
     ports:
-      - "127.0.0.1:3001:80"
-      - "127.0.0.1:9339:9229" # Debugging port
+      - "3001:80"
     develop:
       watch:
         - action: sync+restart
-          path: ./auth/src
-          target: /workspace/src
-          initial_sync: true
-        - action: sync+restart
-          path: ./shared/src
-          target: /shared/src
-          initial_sync: true
-          ignore:
-            - node_modules/
-        - action: rebuild
-          path: ./auth/package.json
+          path: ./
+          target: /usr/src/app
+    depends_on:
+      db:
+        condition: service_healthy
 
   userui:
     build:
@@ -117,7 +135,6 @@ services:
       - caddy_config:/config
     depends_on:
       - backend
-      - auth
 
 volumes:
   db:
