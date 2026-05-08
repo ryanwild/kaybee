@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/gofiber/fiber/v3"
+	"github.com/gofiber/fiber/v3/middleware/healthcheck"
 	"github.com/gofiber/fiber/v3/middleware/logger"
 )
 
@@ -19,6 +20,12 @@ func SetupRoutes(app *fiber.App) {
 	// Middleware
 	api := app.Group("/api", logger.New())
 	api.Get("/", handlers.Hello)
+
+	// Health
+	app.Get(healthcheck.LivenessEndpoint, healthcheck.New())
+	app.Get(healthcheck.ReadinessEndpoint, healthcheck.New())
+	app.Get(healthcheck.StartupEndpoint, healthcheck.New())
+	app.Get("/health", healthcheck.New())
 
 	// Auth
 	userRepo := models.NewUserRepository(database.DB)
