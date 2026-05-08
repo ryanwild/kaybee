@@ -1,9 +1,9 @@
 package services
 
 import (
-	"auth-jwt-gorm/models"
 	"errors"
 	"fmt"
+	"kaybee-auth/models"
 	"strconv"
 	"time"
 
@@ -110,7 +110,6 @@ func (s *AuthService) ValidateToken(tokenString string) (jwt.MapClaims, error) {
 		}
 		return s.jwtSecret, nil
 	})
-
 	if err != nil {
 		if errors.Is(err, jwt.ErrTokenExpired) {
 			return nil, ErrExpiredToken

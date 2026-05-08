@@ -17,5 +17,7 @@ RUN apk --no-cache add git=2.52.0-r0 &&\
 CMD ["air", "-c", ".air.toml"]
 
 FROM base as production
-CMD ["auth"]
+COPY --from=base "/workspace/$APP_NAME/$APP_NAME" "/workspace/$APP_NAME/$APP_NAME"
+WORKDIR "/workspace/$APP_NAME"
+CMD ["./auth"]
 

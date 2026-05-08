@@ -2,12 +2,11 @@ package handlers
 
 import (
 	"errors"
+	"kaybee-auth/services"
 	"net/mail"
 	"strconv"
 	"strings"
 	"time"
-
-	"auth-jwt-gorm/services"
 
 	"github.com/gofiber/fiber/v3"
 	"github.com/golang-jwt/jwt/v5"
@@ -110,14 +109,12 @@ func (ah *AuthHandler) Login(c fiber.Ctx) error {
 	accessToken, refreshToken, err := ah.authService.LoginWithRefresh(input.Email, input.Password, 30*24*time.Hour)
 	if err != nil {
 		if errors.Is(err, services.ErrInvalidCredentials) {
-
 			return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
 				"status":  "error",
 				"message": "Invalid credentials",
 				"data":    nil,
 			})
 		} else {
-
 			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
 				"status":  "error",
 				"message": "Internal Server Error",

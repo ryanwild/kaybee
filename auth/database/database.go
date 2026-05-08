@@ -2,9 +2,8 @@ package database
 
 import (
 	"fmt"
-
-	"auth-jwt-gorm/config"
-	"auth-jwt-gorm/models"
+	"kaybee-auth/config"
+	"kaybee-auth/models"
 
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
@@ -27,6 +26,5 @@ func ConnectDB() {
 	if err != nil {
 		panic("failed to connect database")
 	}
-
 	DB.AutoMigrate(&models.Product{}, &models.User{}, &models.RefreshToken{})
 }

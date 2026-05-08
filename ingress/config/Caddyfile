@@ -19,11 +19,6 @@ kaybee.local {
     }
 	}
 
-  rewrite /password/authorize /auth/password/authorize
-  rewrite /password/register /auth/password/register
-  rewrite /password/change /auth/password/change
-  rewrite /code/authorize /auth/code/authorize
-  rewrite /auth /auth/
 	handle_path /auth/* {
     rewrite * {path}?{query}
 		reverse_proxy http://auth {
@@ -31,18 +26,6 @@ kaybee.local {
 			header_up x-forwarded-proto https
 			header_up x-forwarded-port 443
 		}
-	}
-
-	handle_path /token {
-		reverse_proxy http://auth
-	}
-
-	handle_path /.well-known/jwks.json {
-		reverse_proxy http://auth
-	}
-
-	handle_path /.well-known/oauth-authorization-server {
-		reverse_proxy http://auth
 	}
 
   handle_path /_next/webpack-hmr {

@@ -32,9 +32,9 @@ RUN npm ci --workspace="$APP_NAME" --workspace=shared &&\
   npm run --workspace="$APP_NAME" build
 
 ##### Production
-FROM base AS production
+FROM ci AS production
+COPY --chown=${USER}:${GROUPNAME} --from=ci "/workspace/$APP_NAME/" ./
 COPY --chown=${USER}:${GROUPNAME} --from=ci /prod_node_modules ./
-COPY --chown=${USER}:${GROUPNAME} --from=ci "/workspace/$APP_NAME/dist/" ./
 WORKDIR "/workspace/$APP_NAME"
 CMD ["npm","run", "start"]
 

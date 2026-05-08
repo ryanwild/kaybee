@@ -1,7 +1,7 @@
 package handlers
 
 import (
-	"auth-jwt-gorm/models"
+	"kaybee-auth/models"
 
 	"github.com/gofiber/fiber/v3"
 )

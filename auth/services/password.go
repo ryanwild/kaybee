@@ -1,3 +1,4 @@
+// Package services
 package services
 
 import "golang.org/x/crypto/bcrypt"
@@ -17,5 +18,3 @@ func HashPassword(password string) (string, error) {
 func VerifyPassword(hashedPassword, providedPassword string) error {
 	return bcrypt.CompareHashAndPassword([]byte(hashedPassword), []byte(providedPassword))
 }
-
-

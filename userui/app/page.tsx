@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { auth, login, logout } from "./actions";
+import { auth, login, logout, register } from "./actions";
+import Form from "next/form";
 
 export default async function Home() {
   const subject = await auth();
@@ -41,9 +42,22 @@ export default async function Home() {
               <button>Logout</button>
             </form>
           ) : (
-            <form action={login}>
-              <button>Login</button>
-            </form>
+            <Form action={register}>
+              <h1>Register</h1>
+              <label>
+                Username:
+                <input name="username" type="text" />
+              </label>
+              <label>
+                Email:
+                <input name="email" type="email" />
+              </label>
+              <label>
+                Password:
+                <input name="password" type="password" />
+              </label>
+              <button type="submit">Register</button>
+            </Form>
           )}
         </div>
       </main>

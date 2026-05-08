@@ -1,11 +1,11 @@
 package router
 
 import (
-	"auth-jwt-gorm/database"
-	"auth-jwt-gorm/handlers"
-	"auth-jwt-gorm/middleware"
-	"auth-jwt-gorm/models"
-	"auth-jwt-gorm/services"
+	"kaybee-auth/database"
+	"kaybee-auth/handlers"
+	"kaybee-auth/middleware"
+	"kaybee-auth/models"
+	"kaybee-auth/services"
 	"os"
 	"strconv"
 	"time"
