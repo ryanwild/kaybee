@@ -21,3 +21,6 @@
 
 # Optional: TypeScript
 **/*.tsbuildinfo
+
+# Generated TLS Certificates
+/cert/**/*.cert

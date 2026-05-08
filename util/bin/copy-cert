@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+project_path="$(realpath "$(dirname "$(realpath "$0")")/../..")"
+docker compose cp ingress:/data/caddy/pki/authorities/local/root.crt "$project_path/cert/"
+
