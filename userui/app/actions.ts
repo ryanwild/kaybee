@@ -4,6 +4,12 @@ import { redirect } from "next/navigation";
 import { headers as getHeaders, cookies as getCookies } from "next/headers";
 import { subjects } from "../../shared/src/auth";
 import { client, setTokens } from "./auth";
+import environment from "../../shared/src/environment";
+import { domain, message } from "valibot";
+
+export type ErrorResponse = {
+  message: string;
+};
 
 export async function auth() {
   const cookies = await getCookies();
@@ -28,25 +34,59 @@ export async function auth() {
   return verified.subject;
 }
 
-export async function register(formData: FormData) {
+export type SignUpFormState = {
+  status: "error" | "success";
+  message: string;
+};
+
+export async function signUp(_initialState: unknown, formData: FormData) {
   const username = formData.get("username") as string;
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
-  const rawResponse = await fetch("http://auth/api/auth/register", {
-    method: "POST",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      email,
-      password,
-      username,
-    }),
-  });
-  const content = await rawResponse.json();
-
-  console.log(content);
+  const { DOMAIN: domain } = environment();
+  let response: null | Response = null;
+  let nextState: SignUpFormState = {
+    status: "error",
+    message: "Could not Sign Up",
+  };
+  try {
+    response = await fetch(`https://${domain}/auth/api/auth/register`, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email,
+        password,
+        username,
+      }),
+    });
+    if (!response.ok) {
+      console.error(response.status, response.statusText);
+      if (response.status === 409) {
+        const headers = await getHeaders();
+        const IP = headers.get("x-forwarded-for");
+        console.error("Attempted to Sign Up existing user, from IP:", IP);
+      }
+      const { message } = (await response.json()) || "Error signing up";
+      nextState = {
+        status: "error",
+        message,
+      };
+      return nextState;
+    }
+    const content = await response.json();
+    if (response.ok && content.status == "success") {
+      console.log(content);
+    }
+  } catch (err) {
+    console.error(err);
+  }
+  if (response && response.ok) {
+    redirect("/login");
+  }
+  return nextState;
 }
 
 export async function login() {}

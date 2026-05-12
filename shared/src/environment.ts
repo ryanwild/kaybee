@@ -12,6 +12,7 @@ const EnvironmentSchema = v.object({
   DB_PORT: v.pipe(v.string(), v.toNumber()),
   DB_USER: v.string(),
   DB_USE_SSL: v.pipe(v.string(), v.toBoolean()),
+  DOMAIN: v.string(),
   NODE_ENV: v.string(),
 });
 

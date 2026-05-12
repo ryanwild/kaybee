@@ -8,8 +8,6 @@ tmp_dir = "tmp"
 [build]
 # Just plain old shell command. You could use `make` as well.
 cmd = "go build -o ./auth ."
-# Array of commands to run after ^C
-post_cmd = ["echo '>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>'"]
 # Entrypoint binary relative to root. First item is the executable, more items are default arguments.
 entrypoint = ["./auth"]
 # Watch these filename extensions. Use ["*"] to watch all file extensions.

@@ -17,6 +17,8 @@ services:
       timeout: 30s
       retries: 5
       start_period: 90s
+    networks:
+      kaybee:
 
   backend:
     depends_on:
@@ -48,6 +50,8 @@ services:
             - node_modules/
         - action: rebuild
           path: ./backend/package.json
+    networks:
+      kaybee:
 
   auth:
     build:
@@ -66,6 +70,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      kaybee:
 
   userui:
     build:
@@ -86,6 +92,8 @@ services:
           path: ./userui/next.config.ts
           target: /workspace/userui/app/next.config.ts
           initial_sync: true
+    networks:
+      kaybee:
 
   ingress:
     build:
@@ -113,8 +121,20 @@ services:
         condition: service_healthy
       backend:
         condition: service_healthy
+    networks:
+      kaybee:
+        aliases:
+          - kaybee.local
 
 volumes:
   db:
   caddy_data:
   caddy_config:
+
+networks:
+  kaybee:
+    driver: bridge
+    driver_opts:
+      enable_ipv4: "true"
+      enable_ipv6: "false"
+      com.docker.network.bridge.host_binding_ipv4: "127.0.0.1"

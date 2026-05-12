@@ -244,7 +244,7 @@ func (ah *AuthHandler) Register(c fiber.Ctx) error {
 
 	return c.JSON(fiber.Map{
 		"status":  "success",
-		"message": "Success register",
+		"message": "Successfully registered",
 		"data":    newUser,
 	})
 }

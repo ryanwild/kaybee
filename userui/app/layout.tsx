@@ -1,15 +1,16 @@
+import { Theme } from "@radix-ui/themes";
+import "@radix-ui/themes/layout.css";
+import "@radix-ui/themes/styles.css";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "next-themes";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const headingMono = IBM_Plex_Mono({
+  variable: "--font-heading",
+  style: "normal",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "300",
 });
 
 export const metadata: Metadata = {
@@ -23,11 +24,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${headingMono.variable}`}>
+        <ThemeProvider attribute="class">
+          <Theme
+            accentColor="amber"
+            panelBackground="solid"
+            radius="none"
+            scaling="110%"
+          >
+            {children}
+          </Theme>
+        </ThemeProvider>
+      </body>
     </html>
   );
 }
