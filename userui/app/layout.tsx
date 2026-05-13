@@ -33,7 +33,7 @@ export default function RootLayout({
             radius="none"
             scaling="110%"
           >
-            {children}
+            <main>{children}</main>
           </Theme>
         </ThemeProvider>
       </body>

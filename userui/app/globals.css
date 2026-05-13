@@ -39,7 +39,8 @@ h5 {
   margin-top: 1.3125em;
   margin-bottom: 0em;
 }
-p,
+
+p:not(.rt-CalloutText),
 ul,
 ol,
 pre,

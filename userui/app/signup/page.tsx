@@ -1,5 +1,6 @@
 "use client";
 
+import { Pencil2Icon, InfoCircledIcon } from "@radix-ui/react-icons";
 import {
   Box,
   Button,
@@ -7,38 +8,28 @@ import {
   Flex,
   Heading,
   TextField,
+  Callout,
 } from "@radix-ui/themes";
 import Form from "next/form";
-import { Pencil2Icon } from "@radix-ui/react-icons";
 import { Label } from "radix-ui";
-import { signUp, SignUpFormState } from "../actions";
 import { useActionState } from "react";
+import { signUp, SignUpFormState } from "../actions";
+import InputError from "../_components/input-error";
 
 const initialState: SignUpFormState = {
   status: "success",
-  message: "",
 };
 
 export default function SignUp() {
   const [state, formAction, pending] = useActionState(signUp, initialState);
+  console.log(state?.retry?.email);
   return (
     <Container size="1" pt="8">
-      {state?.status && <p aria-live="polite">{state.status}</p>}
       <Form action={formAction}>
         <Flex gap="4" direction="column" justify="between" display="flex">
           <Heading as="h1" align="center">
             Sign Up
           </Heading>
-          <Label.Root className="LabelRoot" htmlFor="register-username">
-            Username
-          </Label.Root>
-          <TextField.Root
-            id="register-username"
-            name="username"
-            type="text"
-            autoComplete="username"
-            placeholder="Usesrname"
-          />
           <Label.Root className="LabelRoot" htmlFor="register-email">
             Email
           </Label.Root>
@@ -48,7 +39,21 @@ export default function SignUp() {
             type="email"
             autoComplete="email"
             placeholder="Email"
+            defaultValue={state?.retry?.email}
           />
+          <InputError inputError={state?.validation?.email} />
+          <Label.Root className="LabelRoot" htmlFor="register-username">
+            Username
+          </Label.Root>
+          <TextField.Root
+            id="register-username"
+            name="username"
+            type="text"
+            autoComplete="username"
+            placeholder="Usesrname"
+            defaultValue={state.retry?.username}
+          />
+          <InputError inputError={state?.validation?.username} />
           <Label.Root className="LabelRoot" htmlFor="register-password">
             Password
           </Label.Root>
@@ -58,11 +63,20 @@ export default function SignUp() {
             type="password"
             placeholder="Password"
           />
+          <InputError inputError={state?.validation?.password} />
           <Box width="100%" pt="2">
             <Button type="submit" loading={pending}>
               <Pencil2Icon /> Sign Up
             </Button>
           </Box>
+          {state?.message && (
+            <Callout.Root color="blue" size="1">
+              <Callout.Icon>
+                <InfoCircledIcon />
+              </Callout.Icon>
+              <Callout.Text>{state.message}</Callout.Text>
+            </Callout.Root>
+          )}
         </Flex>
       </Form>
     </Container>
