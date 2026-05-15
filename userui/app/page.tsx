@@ -17,6 +17,7 @@ export default async function Home() {
             alt="Kaybee"
           />
           {!subject ? <h1>kaybee</h1> : <h1>logged in</h1>}
+          <p>saves your browser bookmarks</p>
         </Flex>
       </Container>
     </main>

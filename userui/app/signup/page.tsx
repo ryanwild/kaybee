@@ -13,7 +13,7 @@ import {
 import Form from "next/form";
 import { Label } from "radix-ui";
 import { useActionState } from "react";
-import { signUp, SignUpFormState } from "../actions";
+import { signUp, SignUpFormState } from "./action";
 import InputError from "../_components/input-error";
 
 const initialState: SignUpFormState = {
@@ -22,7 +22,6 @@ const initialState: SignUpFormState = {
 
 export default function SignUp() {
   const [state, formAction, pending] = useActionState(signUp, initialState);
-  console.log(state?.retry?.email);
   return (
     <Container size="1" pt="8">
       <Form action={formAction}>
@@ -39,7 +38,7 @@ export default function SignUp() {
             type="email"
             autoComplete="email"
             placeholder="Email"
-            defaultValue={state?.retry?.email}
+            defaultValue={state?.data?.email}
           />
           <InputError inputError={state?.validation?.email} />
           <Label.Root className="LabelRoot" htmlFor="register-username">
@@ -51,7 +50,7 @@ export default function SignUp() {
             type="text"
             autoComplete="username"
             placeholder="Usesrname"
-            defaultValue={state.retry?.username}
+            defaultValue={state.data?.username}
           />
           <InputError inputError={state?.validation?.username} />
           <Label.Root className="LabelRoot" htmlFor="register-password">
@@ -62,6 +61,7 @@ export default function SignUp() {
             name="password"
             type="password"
             placeholder="Password"
+            defaultValue={state.data?.password}
           />
           <InputError inputError={state?.validation?.password} />
           <Box width="100%" pt="2">
